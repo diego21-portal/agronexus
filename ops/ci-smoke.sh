@@ -66,6 +66,11 @@ mkdir "$test_dir/tls"
 openssl req -x509 -newkey rsa:2048 -nodes -days 1 \
   -keyout "$test_dir/tls/privkey.pem" -out "$test_dir/tls/fullchain.pem" \
   -subj /CN=app.test -addext subjectAltName=DNS:app.test,DNS:api.test 2>/dev/null
+# Allow the non-root Nginx container to read the disposable TLS key.
+sudo chgrp 101 "$test_dir/tls/privkey.pem"
+sudo chmod 640 "$test_dir/tls/privkey.pem"
+chmod 755 "$test_dir/tls"
+
 # These reserved names are installed only in GitHub's disposable runner.
 printf '127.0.0.1 app.test api.test\n' | sudo tee -a /etc/hosts >/dev/null
 export NO_PROXY="${NO_PROXY:+$NO_PROXY,}app.test,api.test"
