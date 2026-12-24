@@ -4,13 +4,9 @@
 
 ```mermaid
 flowchart TD
-    Customer[Customer]
-    Seller[Seller]
-    Admin[Administrator]
-
-    Customer --> Web
-    Seller --> Web
-    Admin --> Web
+    Customer[Customer] --> Web
+    Seller[Seller] --> Web
+    Admin[Administrator] --> Web
 
     Web[React Web Application]
     Web -->|REST API| Backend
@@ -18,41 +14,30 @@ flowchart TD
     Backend --> Database[(PostgreSQL)]
     Backend --> Media[Persistent Media Storage]
     Backend --> Simulated[Simulated Payments and Logistics]
+```
 
-GitHub renderizará automáticamente los diagramas Mermaid.
+## Target architecture
 
-### 3.7. Plantilla de Pull Request
+```mermaid
+flowchart TD
+    Web[React Web Application] --> API
+    Mobile[React Native Mobile App] --> API
 
-```bash
-cat > .github/pull_request_template.md <<'EOF'
-## Summary
+    API[Django REST API]
+    API --> DB[(Managed PostgreSQL)]
+    API --> Storage[Object Storage]
+    API --> Redis[(Redis)]
+    Redis --> Workers[Celery Workers]
+    Workers --> External[External Integrations]
+    API --> Monitoring[Observability]
+    Workers --> Monitoring
+```
 
-Describe the purpose of this pull request.
+## Architectural boundaries
 
-## Type of change
+- Presentation: web and mobile clients.
+- Application: business workflows and API contracts.
+- Domain: business rules and state transitions.
+- Infrastructure: persistence and external integrations.
 
-- [ ] Feature
-- [ ] Bug fix
-- [ ] Refactoring
-- [ ] Security
-- [ ] Infrastructure
-- [ ] Documentation
-
-## Validation
-
-- [ ] Backend checks passed, when applicable
-- [ ] Frontend checks passed, when applicable
-- [ ] Automated tests passed
-- [ ] API compatibility reviewed
-- [ ] Security implications reviewed
-- [ ] Documentation updated
-- [ ] No credentials committed
-
-## Deployment impact
-
-Describe migrations, environment variables,
-infrastructure changes and rollback requirements.
-
-## Related issues
-
-Link related GitHub issues.
+The target diagram describes planned capabilities.
