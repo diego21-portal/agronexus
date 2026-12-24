@@ -1,5 +1,32 @@
 # Historial de cambios
 
+## 1.2.0 — Production Readiness
+
+### Added
+
+- Engineering roadmap for cloud and mobile evolution.
+- Architecture Decision Records (ADR).
+- Current and target architecture diagrams.
+- Security policy and contribution guidelines.
+- Pull request template.
+- Automated dependency updates.
+- CodeQL security analysis.
+- Trivy repository security scanning.
+- Backend test coverage reports.
+
+### Architecture
+
+- Modular monolith architecture retained.
+- AWS proposed as the target cloud provider.
+- Existing REST API remains the integration boundary.
+
+### Scope
+
+Cloud infrastructure, real payment integrations and
+mobile applications remain planned for future releases.
+
+
+
 ## 1.1.1 — recuperación de compra y accesibilidad
 
 - La compra detecta cotizaciones incompletas y permite volver a revisarlas. Si la confirmación llega sin un identificador válido, la recuperación conserva la misma referencia incluso después de recargar.
