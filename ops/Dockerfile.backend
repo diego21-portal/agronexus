@@ -16,6 +16,8 @@ COPY --chown=agronexus:agronexus backend/ /app/
 RUN mkdir -p /app/media /app/staticfiles \
     && chown agronexus:agronexus /app/media /app/staticfiles
 
+ENV HOME=/tmp
+
 USER agronexus
 EXPOSE 8000
 
