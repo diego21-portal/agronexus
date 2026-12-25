@@ -16,7 +16,15 @@ COPY requirements.txt /app/
 RUN pip install --upgrade pip \
     && pip install --no-cache-dir -r requirements.txt
 
-COPY . /app/
+RUN groupadd --gid 10001 appuser \
+    && useradd --uid 10001 --gid 10001 \
+        --create-home appuser
+
+COPY --chown=appuser:appuser . /app/
+
+RUN chown appuser:appuser /app
+
+USER appuser
 
 EXPOSE 8000
 

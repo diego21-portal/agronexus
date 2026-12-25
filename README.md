@@ -203,3 +203,20 @@ La [guía de despliegue](docs/despliegue.md) explica la plantilla de `ops/`: Gun
 - [Testing](docs/testing.md), [seguridad](docs/seguridad.md) y [despliegue](docs/despliegue.md).
 
 Las integraciones de pago y transporte reales, almacenamiento externo y escalado requieren trabajo e infraestructura adicionales. Las decisiones de autoría y licencia deben ser confirmadas por el titular del proyecto.
+
+## Engineering Roadmap
+
+AgroNexus is evolving into a cloud-ready,
+multi-platform agricultural marketplace.
+
+Technical documentation:
+
+- [Engineering Roadmap](ROADMAP.md)
+- [Architecture](docs/architecture/system-context.md)
+- [Modular Monolith ADR](docs/adr/0001-modular-monolith.md)
+- [Cloud Strategy ADR](docs/adr/0002-cloud-strategy.md)
+- [Security Policy](SECURITY.md)
+- [Contribution Guidelines](CONTRIBUTING.md)
+
+Cloud infrastructure and mobile applications are
+planned capabilities, not currently deployed services.

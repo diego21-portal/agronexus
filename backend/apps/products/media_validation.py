@@ -32,7 +32,7 @@ def validate_product_image(value):
         value.seek(0)
         with warnings.catch_warnings():
             warnings.simplefilter("error", Image.DecompressionBombWarning)
-            with Image.open(value) as picture:
+            with Image.open(value, formats=["JPEG", "PNG", "WEBP"]) as picture:
                 extension = IMAGE_FORMAT_EXTENSIONS.get(picture.format)
                 if extension is None:
                     raise ValidationError("El contenido debe ser una imagen JPEG, PNG o WebP.")
@@ -43,7 +43,7 @@ def validate_product_image(value):
                     raise ValidationError("Las imágenes animadas no están admitidas.")
                 picture.verify()
             value.seek(0)
-            with Image.open(value) as picture:
+            with Image.open(value, formats=["JPEG", "PNG", "WEBP"]) as picture:
                 picture.load()
         value._agronexus_image_extension = extension
     except (UnidentifiedImageError, OSError, ValueError, SyntaxError,
