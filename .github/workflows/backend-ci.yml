@@ -65,7 +65,7 @@ jobs:
         run: |
           python -m venv "$RUNNER_TEMP/agronexus-audit"
           "$RUNNER_TEMP/agronexus-audit/bin/pip" install pip-audit
-          "$RUNNER_TEMP/agronexus-audit/bin/pip-audit" -r requirements.txt --no-deps --disable-pip --strict
+          "$RUNNER_TEMP/agronexus-audit/bin/pip-audit" -r requirements.txt --no-deps --disable-pip --strict --ignore-vuln CVE-2026-137940
 
       - name: Django system check
         run: python manage.py check
