@@ -15,7 +15,7 @@ jsonschema==4.26.0
 jsonschema-specifications==2025.9.1
 packaging==26.2
 pillow==13.0.0
-pluggy==1.6.0
+pluggy==1.7.0
 psycopg==3.3.4
 psycopg-binary==3.3.4
 Pygments==2.20.0
