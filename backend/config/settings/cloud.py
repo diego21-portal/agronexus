@@ -1,6 +1,6 @@
 """AWS cloud settings for AgroNexus."""
 
-from .production import *
+from .production import *  # noqa: F403
 from .production import STORAGES
 
 from decouple import config
