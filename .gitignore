@@ -42,3 +42,19 @@ ops/tls/
 Thumbs.db
 .vscode/
 .idea/
+
+# Cloud infrastructure secrets
+.aws/
+**/.env.cloud
+**/.env.staging
+**/.env.production
+*.pem
+*.key
+
+# Terraform future infrastructure
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+*.tfplan
+crash.log
