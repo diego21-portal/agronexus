@@ -58,3 +58,30 @@ Thumbs.db
 *.tfvars
 *.tfplan
 crash.log
+
+# Infrastructure and Terraform
+**/.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+*.tfvars
+*.tfvars.json
+
+# Local infrastructure credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.pem
+*.key
+kubeconfig
+kubeconfig.yaml
+
+# Celery runtime
+celerybeat-schedule*
+agronexus-beat*
+
+# Local archives
+agronexus-audit.zip
