@@ -53,3 +53,7 @@ database passwords or application secrets.
 
 Architecture planned.
 AWS resources not yet provisioned.
+
+## v1.3.0 scope update
+
+AWS is an optional target. See [portable deployment](../../docs/cloud/portable-deployment.md). No AWS resources have been provisioned by this release.
