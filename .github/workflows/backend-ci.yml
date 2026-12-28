@@ -67,6 +67,9 @@ jobs:
           "$RUNNER_TEMP/agronexus-audit/bin/pip" install pip-audit
           "$RUNNER_TEMP/agronexus-audit/bin/pip-audit" -r requirements.txt --no-deps --disable-pip --strict --ignore-vuln CVE-2026-137940
 
+      - name: S3-compatible storage integration
+        run: bash ../ops/cloud-storage-smoke.sh
+
       - name: Django system check
         run: python manage.py check
 

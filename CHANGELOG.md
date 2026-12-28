@@ -1,5 +1,12 @@
 # Historial de cambios
 
+## 1.3.0 — Cloud Agnostic Readiness
+
+- Portable S3-compatible storage configuration and signed media URLs.
+- Local object-storage integration checks in CI.
+- Existing Docker production deployment retained.
+- Provider-specific hosting, infrastructure provisioning and public deployment remain pending.
+
 ## 1.2.0 — Production Readiness
 
 ### Added

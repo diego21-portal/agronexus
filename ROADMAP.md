@@ -9,7 +9,7 @@ designed as an evolving full-stack software platform.
 |---------|-----------|
 | v1.1.1 | Full-stack baseline |
 | v1.2.0 | Production readiness |
-| v1.3.0 | Cloud deployment |
+| v1.3.0 | Cloud agnostic readiness |
 | v1.4.0 | Infrastructure and observability |
 | v1.5.0 | Commerce integrations |
 | v1.6.0 | Mobile application |
@@ -33,7 +33,7 @@ designed as an evolving full-stack software platform.
 - Mobile: React Native and Expo.
 - Database: PostgreSQL.
 - Async processing: Redis and Celery.
-- Cloud target: AWS.
+- Cloud target: portable containers; AWS and OCI are candidate providers.
 - Infrastructure as Code: Terraform.
 - CI/CD: GitHub Actions.
 
