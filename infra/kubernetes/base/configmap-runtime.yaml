@@ -1,0 +1,19 @@
+{
+  "apiVersion": "v1",
+  "kind": "ConfigMap",
+  "metadata": {
+    "name": "runtime"
+  },
+  "data": {
+    "DJANGO_SETTINGS_MODULE": "config.settings.local",
+    "ALLOWED_HOSTS": "localhost,127.0.0.1,api",
+    "DB_ENGINE": "django.db.backends.postgresql",
+    "DB_NAME": "agronexus",
+    "DB_USER": "agronexus",
+    "DB_HOST": "postgres",
+    "DB_PORT": "5432",
+    "REDIS_URL": "redis://redis:6379/0",
+    "CELERY_BROKER_URL": "redis://redis:6379/1",
+    "CELERY_RESULT_BACKEND": "redis://redis:6379/2"
+  }
+}

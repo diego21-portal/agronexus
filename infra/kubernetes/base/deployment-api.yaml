@@ -1,0 +1,104 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "api"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "api"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "api"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "agronexus-backend:infra",
+            "imagePullPolicy": "Never",
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "runtime"
+                }
+              },
+              {
+                "secretRef": {
+                  "name": "runtime-secret"
+                }
+              }
+            ],
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "768Mi"
+              }
+            },
+            "name": "api",
+            "command": [
+              "sh",
+              "-ec",
+              "python manage.py collectstatic --noinput && exec gunicorn config.wsgi:application --bind 0.0.0.0:8000 --workers 1 --threads 4"
+            ],
+            "ports": [
+              {
+                "containerPort": 8000
+              }
+            ],
+            "readinessProbe": {
+              "httpGet": {
+                "path": "/ready/",
+                "port": 8000,
+                "httpHeaders": [
+                  {
+                    "name": "Host",
+                    "value": "localhost"
+                  }
+                ]
+              },
+              "periodSeconds": 10,
+              "initialDelaySeconds": 10
+            },
+            "livenessProbe": {
+              "httpGet": {
+                "path": "/health/",
+                "port": 8000,
+                "httpHeaders": [
+                  {
+                    "name": "Host",
+                    "value": "localhost"
+                  }
+                ]
+              },
+              "periodSeconds": 10,
+              "initialDelaySeconds": 10
+            }
+          }
+        ],
+        "automountServiceAccountToken": false
+      }
+    }
+  }
+}

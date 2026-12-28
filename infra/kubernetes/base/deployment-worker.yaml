@@ -1,0 +1,87 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "worker"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "worker"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "worker"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "agronexus-backend:infra",
+            "imagePullPolicy": "Never",
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "runtime"
+                }
+              },
+              {
+                "secretRef": {
+                  "name": "runtime-secret"
+                }
+              }
+            ],
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "allowPrivilegeEscalation": false,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "768Mi"
+              }
+            },
+            "name": "worker",
+            "command": [
+              "python",
+              "-m",
+              "celery",
+              "-A",
+              "config",
+              "worker",
+              "--loglevel=INFO",
+              "--concurrency=2"
+            ],
+            "readinessProbe": {
+              "exec": {
+                "command": [
+                  "sh",
+                  "-ec",
+                  "python -m celery -A config inspect ping -d celery@$HOSTNAME --timeout=5"
+                ]
+              },
+              "periodSeconds": 30,
+              "timeoutSeconds": 15
+            }
+          }
+        ],
+        "automountServiceAccountToken": false
+      }
+    }
+  }
+}

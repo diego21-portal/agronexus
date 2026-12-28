@@ -1,0 +1,3 @@
+# Local infrastructure
+
+Kind and Terraform manage a disposable local namespace. Kustomize manages the application resources; Terraform owns only the namespace. PostgreSQL and Redis use PVCs. The API runs with local Django settings and a single replica. This is a backend infrastructure lab, not a public deployment or a full web storefront. Media is ephemeral in this lab. NetworkPolicy enforcement depends on the CNI; default Kind networking must not be assumed to enforce it. Redis is unauthenticated and must remain private. The Compose worker overlay supports infrastructure tasks only, not database-backed business tasks. Never run multiple Beat schedulers against the same broker. Secrets are generated locally and never committed. Migration jobs are explicit release steps.
