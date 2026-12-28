@@ -1,0 +1,109 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "beat"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "beat"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "beat"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "agronexus-backend:infra",
+            "imagePullPolicy": "Never",
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "runtime"
+                }
+              },
+              {
+                "secretRef": {
+                  "name": "runtime-secret"
+                }
+              }
+            ],
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "privileged": false,
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "768Mi"
+              }
+            },
+            "name": "beat",
+            "command": [
+              "python",
+              "-m",
+              "celery",
+              "-A",
+              "config",
+              "beat",
+              "--loglevel=INFO",
+              "--schedule=/tmp/agronexus-beat"
+            ],
+            "volumeMounts": [
+              {
+                "name": "tmp",
+                "mountPath": "/tmp"
+              }
+            ],
+            "env": [
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "volumes": [
+          {
+            "name": "tmp",
+            "emptyDir": {}
+          }
+        ]
+      }
+    }
+  }
+}

@@ -1,0 +1,120 @@
+{
+  "apiVersion": "apps/v1",
+  "kind": "Deployment",
+  "metadata": {
+    "name": "worker"
+  },
+  "spec": {
+    "replicas": 1,
+    "strategy": {
+      "type": "Recreate"
+    },
+    "selector": {
+      "matchLabels": {
+        "app": "worker"
+      }
+    },
+    "template": {
+      "metadata": {
+        "labels": {
+          "app": "worker"
+        }
+      },
+      "spec": {
+        "containers": [
+          {
+            "image": "agronexus-backend:infra",
+            "imagePullPolicy": "Never",
+            "envFrom": [
+              {
+                "configMapRef": {
+                  "name": "runtime"
+                }
+              },
+              {
+                "secretRef": {
+                  "name": "runtime-secret"
+                }
+              }
+            ],
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "privileged": false,
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
+            },
+            "resources": {
+              "requests": {
+                "cpu": "50m",
+                "memory": "128Mi"
+              },
+              "limits": {
+                "memory": "768Mi"
+              }
+            },
+            "name": "worker",
+            "command": [
+              "python",
+              "-m",
+              "celery",
+              "-A",
+              "config",
+              "worker",
+              "--loglevel=INFO",
+              "--concurrency=2"
+            ],
+            "readinessProbe": {
+              "exec": {
+                "command": [
+                  "sh",
+                  "-ec",
+                  "python -m celery -A config inspect ping -d celery@$HOSTNAME --timeout=5"
+                ]
+              },
+              "periodSeconds": 30,
+              "timeoutSeconds": 15
+            },
+            "volumeMounts": [
+              {
+                "name": "tmp",
+                "mountPath": "/tmp"
+              }
+            ],
+            "env": [
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              }
+            ]
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "volumes": [
+          {
+            "name": "tmp",
+            "emptyDir": {}
+          }
+        ]
+      }
+    }
+  }
+}
