@@ -34,11 +34,17 @@
             "securityContext": {
               "runAsNonRoot": true,
               "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "privileged": false,
               "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
               "capabilities": {
                 "drop": [
                   "ALL"
                 ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
               }
             },
             "resources": {
@@ -56,7 +62,34 @@
               "manage.py",
               "migrate",
               "--noinput"
+            ],
+            "volumeMounts": [
+              {
+                "name": "tmp",
+                "mountPath": "/tmp"
+              }
+            ],
+            "env": [
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              }
             ]
+          }
+        ],
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "volumes": [
+          {
+            "name": "tmp",
+            "emptyDir": {}
           }
         ]
       }

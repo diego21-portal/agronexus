@@ -40,11 +40,17 @@
             "securityContext": {
               "runAsNonRoot": true,
               "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "privileged": false,
               "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
               "capabilities": {
                 "drop": [
                   "ALL"
                 ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
               }
             },
             "resources": {
@@ -94,10 +100,53 @@
               },
               "periodSeconds": 10,
               "initialDelaySeconds": 10
-            }
+            },
+            "volumeMounts": [
+              {
+                "name": "tmp",
+                "mountPath": "/tmp"
+              },
+              {
+                "name": "staticfiles",
+                "mountPath": "/app/staticfiles"
+              },
+              {
+                "name": "media",
+                "mountPath": "/app/media"
+              }
+            ],
+            "env": [
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              }
+            ]
           }
         ],
-        "automountServiceAccountToken": false
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "volumes": [
+          {
+            "name": "tmp",
+            "emptyDir": {}
+          },
+          {
+            "name": "staticfiles",
+            "emptyDir": {}
+          },
+          {
+            "name": "media",
+            "emptyDir": {}
+          }
+        ]
       }
     }
   }

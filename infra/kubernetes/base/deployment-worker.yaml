@@ -40,11 +40,17 @@
             "securityContext": {
               "runAsNonRoot": true,
               "runAsUser": 10001,
+              "runAsGroup": 10001,
+              "privileged": false,
               "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
               "capabilities": {
                 "drop": [
                   "ALL"
                 ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
               }
             },
             "resources": {
@@ -77,10 +83,37 @@
               },
               "periodSeconds": 30,
               "timeoutSeconds": 15
-            }
+            },
+            "volumeMounts": [
+              {
+                "name": "tmp",
+                "mountPath": "/tmp"
+              }
+            ],
+            "env": [
+              {
+                "name": "PYTHONDONTWRITEBYTECODE",
+                "value": "1"
+              }
+            ]
           }
         ],
-        "automountServiceAccountToken": false
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 10001,
+          "runAsGroup": 10001,
+          "fsGroup": 10001,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "volumes": [
+          {
+            "name": "tmp",
+            "emptyDir": {}
+          }
+        ]
       }
     }
   }

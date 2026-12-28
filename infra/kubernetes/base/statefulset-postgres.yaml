@@ -51,6 +51,14 @@
               {
                 "name": "data",
                 "mountPath": "/var/lib/postgresql/data"
+              },
+              {
+                "name": "tmp",
+                "mountPath": "/tmp"
+              },
+              {
+                "name": "postgres-runtime",
+                "mountPath": "/var/run/postgresql"
               }
             ],
             "readinessProbe": {
@@ -71,7 +79,43 @@
               "limits": {
                 "memory": "512Mi"
               }
+            },
+            "securityContext": {
+              "runAsNonRoot": true,
+              "runAsUser": 70,
+              "runAsGroup": 70,
+              "privileged": false,
+              "allowPrivilegeEscalation": false,
+              "readOnlyRootFilesystem": true,
+              "capabilities": {
+                "drop": [
+                  "ALL"
+                ]
+              },
+              "seccompProfile": {
+                "type": "RuntimeDefault"
+              }
             }
+          }
+        ],
+        "automountServiceAccountToken": false,
+        "securityContext": {
+          "runAsNonRoot": true,
+          "runAsUser": 70,
+          "runAsGroup": 70,
+          "fsGroup": 70,
+          "seccompProfile": {
+            "type": "RuntimeDefault"
+          }
+        },
+        "volumes": [
+          {
+            "name": "tmp",
+            "emptyDir": {}
+          },
+          {
+            "name": "postgres-runtime",
+            "emptyDir": {}
           }
         ]
       }

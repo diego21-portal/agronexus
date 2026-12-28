@@ -3,6 +3,9 @@ from pathlib import Path
 
 from decouple import config
 
+from .distributed import *  # noqa: F403
+
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 
@@ -209,5 +212,3 @@ CORS_ALLOWED_ORIGINS = config(
     default="http://localhost:5173,http://127.0.0.1:5173",
     cast=lambda value: [origin.strip() for origin in value.split(",")],
 )
-
-from .distributed import *  # noqa: F403
